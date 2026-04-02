@@ -1,0 +1,132 @@
+[
+    {
+        "id": "03be2dec6ad05360",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "c03dcf261ceaa434",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "f70b794d8598c6a2",
+        "type": "http in",
+        "z": "03be2dec6ad05360",
+        "name": "telemetry",
+        "url": "/api/sensor",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 240,
+        "y": 220,
+        "wires": [
+            [
+                "41b8b38bb2d893b9",
+                "69b8c709b05a9e99"
+            ]
+        ]
+    },
+    {
+        "id": "69b8c709b05a9e99",
+        "type": "http response",
+        "z": "03be2dec6ad05360",
+        "name": "response",
+        "statusCode": "200",
+        "headers": {},
+        "x": 640,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "41b8b38bb2d893b9",
+        "type": "debug",
+        "z": "03be2dec6ad05360",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 660,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "5246856d249d613f",
+        "type": "http in",
+        "z": "c03dcf261ceaa434",
+        "name": "telemetry",
+        "url": "/api/sensor",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 280,
+        "y": 140,
+        "wires": [
+            [
+                "d843a80acffb6083",
+                "cb6371b1fe66ce2c"
+            ]
+        ]
+    },
+    {
+        "id": "f85885cb4cabf831",
+        "type": "http response",
+        "z": "c03dcf261ceaa434",
+        "name": "response",
+        "statusCode": "200",
+        "headers": {},
+        "x": 680,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "d843a80acffb6083",
+        "type": "debug",
+        "z": "c03dcf261ceaa434",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 700,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "cb6371b1fe66ce2c",
+        "type": "function",
+        "z": "c03dcf261ceaa434",
+        "name": "function 1",
+        "func": "msg.clientIP = msg.req.socket.remoteAddress;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 140,
+        "wires": [
+            [
+                "f85885cb4cabf831"
+            ]
+        ]
+    }
+]
